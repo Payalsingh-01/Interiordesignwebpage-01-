@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap");
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f2f2f2;
+}
+.container{
+    width: 400px;
+    background: #fff;
+    padding: 40px;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.5);
+    border-radius: 10px;
+}
+
+.container h2{
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #333;
+}
+.container p{
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 30px;
+}   
+.input-box{
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+.input-box .icon{
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #666;
+}
+.input-box input{
+    width: 100%;
+    padding: 10px 10px 10px 40px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+.input-box label{
+    position: absolute;
+    top: 50%;
+    left: 40px;
+    color: #666;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: 0.5s;
+}
+.input-box input:focus + label,
+.input-box input:valid + label{
+    top: -10px;
+    left: 30px;
+    font-size: 12px;
+    color: #ff5722;
+    background: #fff;
+    padding: 0 5px;
+}
+.remember-forgot{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #666;
+}
+.remember-forgot label input{
+    margin-right: 5px;
+}
+.remember-forgot a{
+    color: #ff5722;
+    text-decoration: none;
+}
+.btn{
+    width: 100%;
+    padding: 10px;
+    background: #ff5722;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn:hover{
+    background: #e64a19;
+}
+.login-register{
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+.login-register p span{
+    color: #ff5722;
+    cursor: pointer;
+
+}
+#register-form{
+    display: none;
+}
+#register-form,
+#login-form{
+    position: relative;
+    animation: 0.5s;
+    animation-fill-mode: both;
+}
+.slide-in-right{
+    animation-name: slide-in-right;
+}
+.slide-in-left{
+    animation-name: slide-in-left;
+}
+.slide-out-right{
+    animation-name: slide-out-right;
+}
+.slide-out-left{
+    animation-name: slide-out-left;
+}
+@keyframes slide-in-right{
+    from{
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to{
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+}
+@keyframes slide-in-left{
+    from{
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to{
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+}
+@keyframes slide-out-right{
+    from{
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to{
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+}
+@keyframes slide-out-left{
+    from{
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to{
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+@media (max-width: 768px){
+    body{
+        padding: 20px;  
+    }
+    .container{
+        width: 90%;
+        padding:  30px 20px;
+    }
+    .conatiner h2{
+        font-size: 20px;
+    }
+    .conatiner p{
+        font-size: 13px;
+    }
+    .conatainer .input-box input{
+        font-size: 15px;
+    }
+    .btn{
+        font-size: 15px;
+        padding: 10px;
+    }
+}
+@media (max-width: 480px){
+    body{
+        padding: 5px;
+    }
+    .container{
+        width: 100%;
+        box-shadow: none;
+        border-radius: 8px;
+        padding:  20px 15px;
+    }
+    .conatiner h2{
+        font-size: 18px;
+    }
+    .conatiner p{
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+    .conatainer .input-box input{
+        font-size: 14px;
+    padding: 10px 10px 10px 35px;
+    }
+    .input-box label{
+        left: 35px;
+        font-size: 13px;
+    }
+    .remember-forgot{
+        font-size: 13px;
+        gap:10px;
+        flex-direction: column;
+    }
+    .btn{
+        font-size: 14px;
+        padding: 8px;
+    }
+    .login-register p{
+        font-size: 13px;
+    }
+}
+</style>
+<body>
+<div class="container">
+    <!-- login Form -->
+     <form id="login-form">
+        <h2>Kushaa Interiors</h2>
+        <p>Login to you account</p>
+        <div class="input-box">
+            <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+            <input type="email" required>
+            <label>Email</label>
+        </div>
+        <div class="input-box">
+            <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+            <input type="password" required>
+            <label>Password</label>
+        </div>
+        <div class="remember-forgot">
+            <label><input type="checkbox">Remember me</label>
+            <a href="#">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn">Login</button>
+        <div class="login-register">
+            <p>Don't have an account? <span onclick="showRegister()">Register</span></p>
+        </div>
+    </form>
+    <!-- Register Form -->
+    <form id="register-form">
+        <h2>Kushaa Interiors</h2>
+        <p>Create your account</p>
+        <div class="input-box">
+            <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+            <input type="text" required>
+            <label>Username</label>
+        </div>
+        <div class="input-box">
+            <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+            <input type="email" required>
+            <label>Email</label>
+        </div>
+        <div class="input-box">
+            <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+            <input type="password" required>
+            <label>Password</label>
+        </div>
+        <button type="submit" class="btn">Register</button>
+        <div class="login-register">
+            <p>Already have an account? <span onclick="showLogin()">Login</span></p>
+        </div>
+    </form>
+</div>
+<script>
+ function showRegister(){
+    const login = document.getElementById("login-form");
+    const register = document.getElementById("register-form");
+    login.classList.add("slide-out-left");
+    setTimeout(() => {
+        login.style.display = "none";
+        login.classList.remove("slide-out-left");
+        register.style.display = "block";
+        register.classList.add("slide-in-right");
+    }, 500);
+    }
+    function showLogin(){
+    const login = document.getElementById("login-form");
+
+    const register = document.getElementById("register-form");
+    register.classList.add("slide-out-right");
+    setTimeout(() => {
+        register.style.display = "none";
+        register.classList.remove("slide-out-right");
+        login.style.display = "block";
+        login.classList.add("slide-in-left");
+    }, 500);
+    }   
+
+</script>
+</body>
+</html>
